@@ -22,7 +22,7 @@ New inspections appear in the main panel automatically. Click a log entry to pin
 After setup, run the regression checks and the paced partial-arrival replay with networking disabled.
 
 ```sh
-docker run --rm --network none ps5-inspector:local python -m unittest test_station
+docker run --rm --network none ps5-inspector:local python -m unittest test_station test_fetch_model
 docker run --rm --network none --platform linux/arm64 \
   -v "$PWD/models:/app/models:ro" -v "$PWD/results:/app/results" \
   ps5-inspector:local python app.py video samples/brief-arrival.mp4 --paced --events
