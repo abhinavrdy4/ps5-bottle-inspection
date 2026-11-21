@@ -6,7 +6,7 @@ An offline quality-control station for top-down bottle-mouth inspection. The cam
 
 ## Run on Apple Silicon
 
-Install Docker Desktop and Python 3. Run these commands from the repository root. Initial setup downloads the pinned model, tokenizer and container dependencies. Allow about 1 GB for model files plus space for the Docker image.
+Install Docker Desktop and Python 3. Run these commands from the repository root. Initial setup downloads the pinned model, tokenizer and container dependencies. Allow about 1 GB for model files plus space for the Docker image. Interrupted model downloads resume from the saved partial file when you rerun the setup command.
 
 ```sh
 python3 fetch_model.py
