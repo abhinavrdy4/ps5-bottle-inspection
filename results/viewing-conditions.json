@@ -1,0 +1,44 @@
+{
+  "clean": {
+    "defect_hold": 28,
+    "defect_pass": 1,
+    "defect_retake": 1,
+    "intact_pass": 18
+  },
+  "dim_75pct": {
+    "defect_hold": 28,
+    "defect_pass": 1,
+    "defect_retake": 1,
+    "intact_pass": 18
+  },
+  "dim_45pct": {
+    "defect_retake": 30,
+    "intact_retake": 18
+  },
+  "bright_125pct": {
+    "defect_hold": 10,
+    "defect_retake": 20,
+    "intact_retake": 13,
+    "intact_pass": 4,
+    "intact_hold": 1
+  },
+  "blur_3px": {
+    "defect_retake": 29,
+    "defect_hold": 1,
+    "intact_retake": 18
+  },
+  "blur_10px": {
+    "defect_retake": 30,
+    "intact_retake": 18
+  },
+  "shift_3pct": {
+    "defect_hold": 28,
+    "defect_pass": 1,
+    "defect_retake": 1,
+    "intact_pass": 18
+  },
+  "shift_22pct": {
+    "defect_retake": 30,
+    "intact_retake": 18
+  }
+}

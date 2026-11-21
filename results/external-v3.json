@@ -1,0 +1,273 @@
+{
+  "platform": "Linux aarch64",
+  "purpose": "External photographs, frozen detector. Small convenience sample from public figures and product pages. One top-view intact example, six top-view defects, and four separate side-view controls. Includes unsupported optics, overlays, and defect types. Each source asset or labeled panel was evaluated once at published framing. No fitting on these images.",
+  "cases": [
+    {
+      "provider": "FT System / Antares Vision",
+      "source": "https://making.com/wp-content/uploads/2021/06/FT-System_Empty-Bottle-inspection_presentation.pdf#page=6",
+      "asset": "photo-extract/ft-009.jpg",
+      "panel_crop_xyxy": null,
+      "ground_truth": "intact",
+      "view": "top-down, unmarked",
+      "preparation": "Embedded photo at top left, corresponding OK panel beneath.",
+      "dimensions": [
+        408,
+        306
+      ],
+      "rgb_sha256": "eb75fc6dbd4a302938c5fe5c5b076466c2ba9417e40571dff02c34c36efc1764",
+      "decision": "RETAKE",
+      "predicted": "image quality",
+      "reason": "Center one bottle and show its entire rim.",
+      "box": null
+    },
+    {
+      "provider": "FT System / Antares Vision",
+      "source": "https://making.com/wp-content/uploads/2021/06/FT-System_Empty-Bottle-inspection_presentation.pdf#page=6",
+      "asset": "photo-extract/ft-008.jpg",
+      "panel_crop_xyxy": null,
+      "ground_truth": "defective, subtype unspecified",
+      "view": "top-down, unmarked",
+      "preparation": "Embedded photo at top right, corresponding KO panel beneath.",
+      "dimensions": [
+        408,
+        306
+      ],
+      "rgb_sha256": "b3c374af21b2a802de837e81fc5fa751a0bffa236120a6f100647cb263d77bbd",
+      "decision": "RETAKE",
+      "predicted": "image quality",
+      "reason": "Center one bottle and show its entire rim.",
+      "box": null
+    },
+    {
+      "provider": "Mettler-Toledo CI-Vision",
+      "source": "https://vertassets.blob.core.windows.net/download/3822fddd/3822fddd-30d0-480a-a052-2d5c4980a77c/mt_vision_inspection.pdf#page=37",
+      "asset": "photo-extract/mt-000.ppm",
+      "panel_crop_xyxy": null,
+      "ground_truth": "chipped rim",
+      "view": "top-down, annotated",
+      "preparation": "First embedded image on PDF page 37, printed page 35. Publisher overlay remains visible.",
+      "dimensions": [
+        134,
+        143
+      ],
+      "rgb_sha256": "d50e07e124f8fe0a2c8974e402cef1bff35cb1ba59001500408d4d14c086b50f",
+      "decision": "HOLD",
+      "predicted": "contamination",
+      "reason": null,
+      "box": [
+        66,
+        61,
+        98,
+        72
+      ]
+    },
+    {
+      "provider": "Optomech",
+      "source": "https://www.optomech.in/vision/products/bottle-inspection/bis-sealing-surface/",
+      "asset": "cuts_bis_sc.webp",
+      "panel_crop_xyxy": null,
+      "ground_truth": "cut or nick",
+      "view": "top-down, annotated",
+      "preparation": "Full 300 x 150 publisher asset, including whitespace and visual overlays. https://www.optomech.in/assets/images/cuts_bis_sc.webp",
+      "dimensions": [
+        300,
+        150
+      ],
+      "rgb_sha256": "cee5dbdac84af0f6ca84975019d43632d3210ae49e24009c0200077578171214",
+      "decision": "RETAKE",
+      "predicted": "image quality",
+      "reason": "Center one bottle and show its entire rim.",
+      "box": null,
+      "fixed_square_sensitivity": {
+        "crop": [
+          75,
+          0,
+          225,
+          150
+        ],
+        "decision": "RETAKE",
+        "predicted": "image quality",
+        "reason": "The outer glass is too bright. Reduce exposure and retake."
+      }
+    },
+    {
+      "provider": "Optomech",
+      "source": "https://www.optomech.in/vision/products/bottle-inspection/bis-sealing-surface/",
+      "asset": "powder_on_lip_bis_sc.webp",
+      "panel_crop_xyxy": null,
+      "ground_truth": "powder on lip",
+      "view": "top-down, annotated",
+      "preparation": "Full 300 x 150 publisher asset, including whitespace and visual overlays. https://www.optomech.in/assets/images/powder_on_lip_bis_sc.webp",
+      "dimensions": [
+        300,
+        150
+      ],
+      "rgb_sha256": "3cef3b8267729178c4d775041eb60bd7f7b92665c27618b5e59da57a60ffc57e",
+      "decision": "RETAKE",
+      "predicted": "image quality",
+      "reason": "Center one bottle and show its entire rim.",
+      "box": null,
+      "fixed_square_sensitivity": {
+        "crop": [
+          75,
+          0,
+          225,
+          150
+        ],
+        "decision": "RETAKE",
+        "predicted": "image quality",
+        "reason": "The outer glass is too bright. Reduce exposure and retake."
+      }
+    },
+    {
+      "provider": "Optomech",
+      "source": "https://www.optomech.in/vision/products/bottle-inspection/bis-sealing-surface/",
+      "asset": "flash_bis_sc.webp",
+      "panel_crop_xyxy": null,
+      "ground_truth": "mould flash",
+      "view": "top-down, annotated",
+      "preparation": "Full 300 x 150 publisher asset, including whitespace and visual overlays. https://www.optomech.in/assets/images/flash_bis_sc.webp",
+      "dimensions": [
+        300,
+        150
+      ],
+      "rgb_sha256": "451081cbac78f60a845179e4a2a0b93588603b647f0d9251c08011cc60c180a2",
+      "decision": "RETAKE",
+      "predicted": "image quality",
+      "reason": "Center one bottle and show its entire rim.",
+      "box": null,
+      "fixed_square_sensitivity": {
+        "crop": [
+          75,
+          0,
+          225,
+          150
+        ],
+        "decision": "RETAKE",
+        "predicted": "image quality",
+        "reason": "The outer glass is too bright. Reduce exposure and retake."
+      }
+    },
+    {
+      "provider": "Optomech",
+      "source": "https://www.optomech.in/vision/products/bottle-inspection/bis-sealing-surface/",
+      "asset": "short_mould_bis_sc.webp",
+      "panel_crop_xyxy": null,
+      "ground_truth": "short moulding",
+      "view": "top-down, annotated",
+      "preparation": "Full 300 x 150 publisher asset, including whitespace and visual overlays. https://www.optomech.in/assets/images/short_mould_bis_sc.webp",
+      "dimensions": [
+        300,
+        150
+      ],
+      "rgb_sha256": "1786068f94b5b7770454b41b4556e239fc4ffcdcd9e2a0d1b828bd336282a862",
+      "decision": "RETAKE",
+      "predicted": "image quality",
+      "reason": "Center one bottle and show its entire rim.",
+      "box": null,
+      "fixed_square_sensitivity": {
+        "crop": [
+          75,
+          0,
+          225,
+          150
+        ],
+        "decision": "RETAKE",
+        "predicted": "image quality",
+        "reason": "The outer glass is too bright. Reduce exposure and retake."
+      }
+    },
+    {
+      "provider": "Daiki Tomita and Yue Bao",
+      "source": "https://doi.org/10.3390/jimaging11040105",
+      "asset": "jimaging-11-00105-g018.jpg",
+      "panel_crop_xyxy": [
+        15,
+        17,
+        350,
+        245
+      ],
+      "ground_truth": "intact",
+      "view": "side view",
+      "preparation": "Figure 18(a). Author-captioned panel, border and label removed.",
+      "dimensions": [
+        335,
+        228
+      ],
+      "rgb_sha256": "80b66e491153d7e56a8a7a802f17e51c25c9c7fff85734cffc5a75d4da64842d",
+      "decision": "RETAKE",
+      "predicted": "image quality",
+      "reason": "Center one bottle and show its entire rim.",
+      "box": null
+    },
+    {
+      "provider": "Daiki Tomita and Yue Bao",
+      "source": "https://doi.org/10.3390/jimaging11040105",
+      "asset": "jimaging-11-00105-g018.jpg",
+      "panel_crop_xyxy": [
+        409,
+        14,
+        748,
+        246
+      ],
+      "ground_truth": "chipped thread",
+      "view": "side view",
+      "preparation": "Figure 18(b). Author-captioned panel, border and label removed.",
+      "dimensions": [
+        339,
+        232
+      ],
+      "rgb_sha256": "d3f0e83d2967c61b6c2048bdc73829e8f847c2fa8fdfaaa60492974d5f38f7a3",
+      "decision": "RETAKE",
+      "predicted": "image quality",
+      "reason": "Center one bottle and show its entire rim.",
+      "box": null
+    },
+    {
+      "provider": "Daiki Tomita and Yue Bao",
+      "source": "https://doi.org/10.3390/jimaging11040105",
+      "asset": "jimaging-11-00105-g021.jpg",
+      "panel_crop_xyxy": [
+        14,
+        17,
+        350,
+        247
+      ],
+      "ground_truth": "intact",
+      "view": "side view",
+      "preparation": "Figure 21(a). Author-captioned panel, border and label removed.",
+      "dimensions": [
+        336,
+        230
+      ],
+      "rgb_sha256": "4c77b1ff29fa6eb0d80957fe3ef9aee338285c820b712423a5363fad87eac27b",
+      "decision": "RETAKE",
+      "predicted": "image quality",
+      "reason": "Center one bottle and show its entire rim.",
+      "box": null
+    },
+    {
+      "provider": "Daiki Tomita and Yue Bao",
+      "source": "https://doi.org/10.3390/jimaging11040105",
+      "asset": "jimaging-11-00105-g021.jpg",
+      "panel_crop_xyxy": [
+        410,
+        15,
+        748,
+        247
+      ],
+      "ground_truth": "chipped thread",
+      "view": "side view",
+      "preparation": "Figure 21(b). Author-captioned panel, border and label removed.",
+      "dimensions": [
+        338,
+        232
+      ],
+      "rgb_sha256": "ed4b6843c35348e6b0fd188bbd6037323f990b1f3e91d4cdba7dcfd9c8a0cdec",
+      "decision": "RETAKE",
+      "predicted": "image quality",
+      "reason": "Center one bottle and show its entire rim.",
+      "box": null
+    }
+  ]
+}

@@ -1,0 +1,1564 @@
+{
+  "title": "PS5 Phase 1 independent verification",
+  "date": "2026-11-21",
+  "scope": "Separate code reviewer plus new tests with unchanged, checksum-matched application code and model artifacts. No factory or blind external validation.",
+  "requirements": {
+    "brief": "https://arm-education.github.io/Arm-Developer-Labs/Bharat_AI_SoC_2026_27.html",
+    "mentor_recording": "https://drive.google.com/file/d/1eFAjFIVtaepATNklac7yjyYO8e_GqPPY/view",
+    "phase_1_checklist_at": "23:10",
+    "due": "2026-11-23"
+  },
+  "offline_run": {
+    "platform": "Docker Desktop linux/arm64 on Apple Silicon",
+    "image_id": "sha256:9734f6e255c60e274eca6d7053905aeaca40123dc0a6675656ed806b1eb1dc32",
+    "network": "none",
+    "storage": "Read-only container, isolated temporary results database, read-only model files and clip.",
+    "input": "samples/belt-replay.mp4 (staged clip of existing images)",
+    "expected_arrivals": 5,
+    "completed_model_actions": 3,
+    "model": "Llama 3.2 1B Instruct / ExecuTorch 1.5.1",
+    "vision_ms": [
+      179.6,
+      168.9,
+      112.8,
+      253.0,
+      190.4
+    ],
+    "advice_job_ms": [
+      43158.6,
+      1192.2,
+      1162.9
+    ],
+    "advice_peak_process_mib": 1693.1,
+    "inspection_to_advice_ready_ms": [
+      44263.0,
+      44481.0,
+      42043.0
+    ],
+    "timing_scope": "Single paced replay on a shared workstation. Peaks describe the worker process, not total machine memory.",
+    "events": [
+      {
+        "detector_version": 2,
+        "id": "90fa7c755f014086b1b695c6b356d414",
+        "time": "2026-11-21T05:39:46.258+00:00",
+        "source": "input.mp4 · bottle 1",
+        "width": 720,
+        "height": 720,
+        "vision_ms": 179.6,
+        "decision": "HOLD",
+        "defect": "rim damage",
+        "severity": "medium",
+        "region": "sealing rim",
+        "box": [
+          147,
+          407,
+          243,
+          514
+        ],
+        "clock": "8 o'clock",
+        "rim_degrees": 36,
+        "score": 1.91,
+        "threshold": 1.0,
+        "advice": null,
+        "advice_status": "pending",
+        "bottle_number": 1,
+        "source_seconds": 0.48,
+        "event": "inspection",
+        "logged_wall_ms": 748.0
+      },
+      {
+        "detector_version": 2,
+        "id": "fe2475e3560f4194afd79413489954cf",
+        "time": "2026-11-21T05:39:47.286+00:00",
+        "source": "input.mp4 · bottle 2",
+        "width": 720,
+        "height": 720,
+        "vision_ms": 168.9,
+        "decision": "HOLD",
+        "defect": "contamination",
+        "severity": "high",
+        "region": "bore",
+        "box": [
+          219,
+          238,
+          374,
+          383
+        ],
+        "clock": "10 o'clock",
+        "rim_degrees": null,
+        "score": 2.472,
+        "threshold": 1.0,
+        "advice": null,
+        "advice_status": "pending",
+        "bottle_number": 2,
+        "source_seconds": 1.52,
+        "event": "inspection",
+        "logged_wall_ms": 1721.0
+      },
+      {
+        "detector_version": 2,
+        "id": "c46c559d280344a8a232455b70feca61",
+        "time": "2026-11-21T05:39:48.834+00:00",
+        "source": "input.mp4 · bottle 3",
+        "width": 720,
+        "height": 720,
+        "vision_ms": 112.8,
+        "decision": "PASS",
+        "defect": "none",
+        "severity": "none",
+        "region": null,
+        "box": null,
+        "clock": null,
+        "rim_degrees": 0,
+        "score": 0.797,
+        "threshold": 1.0,
+        "advice": null,
+        "advice_status": "not needed",
+        "bottle_number": 3,
+        "source_seconds": 3.12,
+        "event": "inspection",
+        "logged_wall_ms": 3258.5
+      },
+      {
+        "detector_version": 2,
+        "id": "07dfff1bb3df4202b0a7285ebf438514",
+        "time": "2026-11-21T05:39:50.894+00:00",
+        "source": "input.mp4 · bottle 4",
+        "width": 720,
+        "height": 720,
+        "vision_ms": 253.0,
+        "decision": "HOLD",
+        "defect": "rim damage",
+        "severity": "high",
+        "region": "sealing rim",
+        "box": [
+          272,
+          216,
+          619,
+          633
+        ],
+        "clock": "4 o'clock",
+        "rim_degrees": 162,
+        "score": 1.178,
+        "threshold": 1.0,
+        "advice": null,
+        "advice_status": "pending",
+        "bottle_number": 4,
+        "source_seconds": 5.04,
+        "event": "inspection",
+        "logged_wall_ms": 5340.8
+      },
+      {
+        "detector_version": 2,
+        "id": "a05acffc3d7247ebb5019ef47a52aa34",
+        "time": "2026-11-21T05:39:52.505+00:00",
+        "source": "input.mp4 · bottle 5",
+        "width": 720,
+        "height": 720,
+        "vision_ms": 190.4,
+        "decision": "PASS",
+        "defect": "none",
+        "severity": "none",
+        "region": null,
+        "box": null,
+        "clock": null,
+        "rim_degrees": 0,
+        "score": 0.78,
+        "threshold": 1.0,
+        "advice": null,
+        "advice_status": "not needed",
+        "bottle_number": 5,
+        "source_seconds": 6.72,
+        "event": "inspection",
+        "logged_wall_ms": 6932.8
+      },
+      {
+        "detector_version": 2,
+        "id": "90fa7c755f014086b1b695c6b356d414",
+        "time": "2026-11-21T05:39:46.258+00:00",
+        "source": "input.mp4 · bottle 1",
+        "width": 720,
+        "height": 720,
+        "vision_ms": 179.6,
+        "decision": "HOLD",
+        "defect": "rim damage",
+        "severity": "medium",
+        "region": "sealing rim",
+        "box": [
+          147,
+          407,
+          243,
+          514
+        ],
+        "clock": "8 o'clock",
+        "rim_degrees": 36,
+        "score": 1.91,
+        "threshold": 1.0,
+        "advice": {
+          "text": "Have a second inspector verify the extent of the rim damage at 8 o'clock before disposition.",
+          "source": "Llama 3.2 1B Instruct · ExecuTorch 1.5.1",
+          "tokens": 2,
+          "first_token_ms": 6340,
+          "decode_tokens_s": 0.52,
+          "response_ms": 30657.4,
+          "inspection_cue": "Hold for medium-severity rim damage. Reinspect the sealing rim at 8 o'clock.",
+          "generated_text_accepted": true,
+          "selection": "C",
+          "model_reply": "C."
+        },
+        "advice_status": "ready",
+        "bottle_number": 1,
+        "source_seconds": 0.48,
+        "advice_finished_utc": "2026-11-21T05:40:30.521+00:00",
+        "advice_process_peak_mib": 1693.1,
+        "advice_job_ms": 43158.6,
+        "observed_complete_ms": 44518.5,
+        "vision_process_peak_mib": 186.9,
+        "event": "advice"
+      },
+      {
+        "detector_version": 2,
+        "id": "fe2475e3560f4194afd79413489954cf",
+        "time": "2026-11-21T05:39:47.286+00:00",
+        "source": "input.mp4 · bottle 2",
+        "width": 720,
+        "height": 720,
+        "vision_ms": 168.9,
+        "decision": "HOLD",
+        "defect": "contamination",
+        "severity": "high",
+        "region": "bore",
+        "box": [
+          219,
+          238,
+          374,
+          383
+        ],
+        "clock": "10 o'clock",
+        "rim_degrees": null,
+        "score": 2.472,
+        "threshold": 1.0,
+        "advice": {
+          "text": "Magnify the highlighted patch on the bore at 10 o'clock to distinguish residue from glare.",
+          "source": "Llama 3.2 1B Instruct · ExecuTorch 1.5.1",
+          "tokens": 1,
+          "first_token_ms": 998,
+          "decode_tokens_s": 0.0,
+          "response_ms": 1189.5,
+          "inspection_cue": "Hold for high-severity contamination. Reinspect the bore at 10 o'clock.",
+          "generated_text_accepted": true,
+          "selection": "B",
+          "model_reply": "B"
+        },
+        "advice_status": "ready",
+        "bottle_number": 2,
+        "source_seconds": 1.52,
+        "advice_finished_utc": "2026-11-21T05:40:31.767+00:00",
+        "advice_process_peak_mib": 1693.1,
+        "advice_job_ms": 1192.2,
+        "observed_complete_ms": 44681.3,
+        "vision_process_peak_mib": 186.9,
+        "event": "advice"
+      },
+      {
+        "detector_version": 2,
+        "id": "07dfff1bb3df4202b0a7285ebf438514",
+        "time": "2026-11-21T05:39:50.894+00:00",
+        "source": "input.mp4 · bottle 4",
+        "width": 720,
+        "height": 720,
+        "vision_ms": 253.0,
+        "decision": "HOLD",
+        "defect": "rim damage",
+        "severity": "high",
+        "region": "sealing rim",
+        "box": [
+          272,
+          216,
+          619,
+          633
+        ],
+        "clock": "4 o'clock",
+        "rim_degrees": 162,
+        "score": 1.178,
+        "threshold": 1.0,
+        "advice": {
+          "text": "Have a second inspector verify the extent of the rim damage at 4 o'clock before disposition.",
+          "source": "Llama 3.2 1B Instruct · ExecuTorch 1.5.1",
+          "tokens": 2,
+          "first_token_ms": 839,
+          "decode_tokens_s": 3.16,
+          "response_ms": 1160.9,
+          "inspection_cue": "Hold for high-severity rim damage. Reinspect the sealing rim at 4 o'clock.",
+          "generated_text_accepted": true,
+          "selection": "C",
+          "model_reply": "C."
+        },
+        "advice_status": "ready",
+        "bottle_number": 4,
+        "source_seconds": 5.04,
+        "advice_finished_utc": "2026-11-21T05:40:32.937+00:00",
+        "advice_process_peak_mib": 1693.1,
+        "advice_job_ms": 1162.9,
+        "observed_complete_ms": 42344.5,
+        "vision_process_peak_mib": 186.9,
+        "event": "advice"
+      }
+    ]
+  },
+  "brief_arrival": {
+    "platform": "Same Docker image",
+    "input": "Synthetic 25 fps H.264 at 640x640. On a white belt: part-01 aligned for 16 frames, part-03 shifted 225 pixels right for 6 frames, part-02 aligned for 16 frames. White gaps of 16 frames between bottles. Initial gap 12 frames and final gap 16 frames.",
+    "sampling_interval_s": 0.08,
+    "expected_arrivals": 3,
+    "incomplete_view_duration_ms": 240,
+    "incomplete_still_decision": "RETAKE",
+    "actual_inspection_events": [
+      {
+        "seconds": 0.48,
+        "decision": "PASS"
+      },
+      {
+        "seconds": 2.64,
+        "decision": "HOLD"
+      }
+    ]
+  },
+  "vision": {
+    "platform": "Native Apple Silicon Python using supplied model files",
+    "methods": "Same 48 MVTec bottle images as the published paired comparison. Reused photos evaluated without refitting at 0, 90, 180 and 270 degrees counterclockwise by lossless pixel transposition, including the background and lighting. Counts do not represent new independent bottles.",
+    "rotation_results": {
+      "0": {
+        "defective_hold": 28,
+        "defective_pass": 1,
+        "defective_retake": 1,
+        "intact_pass": 18
+      },
+      "90": {
+        "defective_hold": 28,
+        "defective_pass": 1,
+        "defective_retake": 1,
+        "intact_hold": 12,
+        "intact_pass": 6
+      },
+      "180": {
+        "defective_hold": 29,
+        "defective_retake": 1,
+        "intact_hold": 15,
+        "intact_pass": 3
+      },
+      "270": {
+        "defective_hold": 29,
+        "defective_retake": 1,
+        "intact_hold": 17,
+        "intact_pass": 1
+      }
+    },
+    "box_iou": {
+      "metric": "Intersection over union of the predicted box and the tight bounding rectangle of the complete ground-truth mask. Clean true holds only.",
+      "n": 28,
+      "median": 0.723,
+      "at_least_0_5": 19
+    },
+    "cases": [
+      {
+        "angle": 0,
+        "image": "broken_large/003.png",
+        "decision": "HOLD",
+        "defect": "contamination",
+        "box_iou": 0.0165
+      },
+      {
+        "angle": 0,
+        "image": "broken_large/004.png",
+        "decision": "HOLD",
+        "defect": "rim damage",
+        "box_iou": 0.8026
+      },
+      {
+        "angle": 0,
+        "image": "broken_large/007.png",
+        "decision": "HOLD",
+        "defect": "rim damage",
+        "box_iou": 0.4025
+      },
+      {
+        "angle": 0,
+        "image": "broken_large/008.png",
+        "decision": "HOLD",
+        "defect": "rim damage",
+        "box_iou": 0.9451
+      },
+      {
+        "angle": 0,
+        "image": "broken_large/011.png",
+        "decision": "HOLD",
+        "defect": "rim damage",
+        "box_iou": 0.7114
+      },
+      {
+        "angle": 0,
+        "image": "broken_large/012.png",
+        "decision": "HOLD",
+        "defect": "rim damage",
+        "box_iou": 0.2317
+      },
+      {
+        "angle": 0,
+        "image": "broken_large/015.png",
+        "decision": "HOLD",
+        "defect": "rim damage",
+        "box_iou": 0.7752
+      },
+      {
+        "angle": 0,
+        "image": "broken_large/016.png",
+        "decision": "HOLD",
+        "defect": "rim damage",
+        "box_iou": 0.7348
+      },
+      {
+        "angle": 0,
+        "image": "broken_large/019.png",
+        "decision": "HOLD",
+        "defect": "rim damage",
+        "box_iou": 0.8602
+      },
+      {
+        "angle": 0,
+        "image": "broken_small/003.png",
+        "decision": "HOLD",
+        "defect": "rim damage",
+        "box_iou": 0.8606
+      },
+      {
+        "angle": 0,
+        "image": "broken_small/004.png",
+        "decision": "HOLD",
+        "defect": "rim damage",
+        "box_iou": 0.34
+      },
+      {
+        "angle": 0,
+        "image": "broken_small/007.png",
+        "decision": "HOLD",
+        "defect": "rim damage",
+        "box_iou": 0.7801
+      },
+      {
+        "angle": 0,
+        "image": "broken_small/008.png",
+        "decision": "HOLD",
+        "defect": "rim damage",
+        "box_iou": 0.8892
+      },
+      {
+        "angle": 0,
+        "image": "broken_small/011.png",
+        "decision": "HOLD",
+        "defect": "rim damage",
+        "box_iou": 0.1713
+      },
+      {
+        "angle": 0,
+        "image": "broken_small/012.png",
+        "decision": "HOLD",
+        "defect": "rim damage",
+        "box_iou": 0.8444
+      },
+      {
+        "angle": 0,
+        "image": "broken_small/015.png",
+        "decision": "HOLD",
+        "defect": "rim damage",
+        "box_iou": 0.6307
+      },
+      {
+        "angle": 0,
+        "image": "broken_small/016.png",
+        "decision": "HOLD",
+        "defect": "rim damage",
+        "box_iou": 0.8273
+      },
+      {
+        "angle": 0,
+        "image": "broken_small/019.png",
+        "decision": "HOLD",
+        "defect": "rim damage",
+        "box_iou": 0.8231
+      },
+      {
+        "angle": 0,
+        "image": "broken_small/020.png",
+        "decision": "HOLD",
+        "defect": "rim damage",
+        "box_iou": 0.6189
+      },
+      {
+        "angle": 0,
+        "image": "contamination/003.png",
+        "decision": "PASS",
+        "defect": "none"
+      },
+      {
+        "angle": 0,
+        "image": "contamination/004.png",
+        "decision": "HOLD",
+        "defect": "contamination",
+        "box_iou": 0.3379
+      },
+      {
+        "angle": 0,
+        "image": "contamination/007.png",
+        "decision": "HOLD",
+        "defect": "contamination",
+        "box_iou": 0.1137
+      },
+      {
+        "angle": 0,
+        "image": "contamination/008.png",
+        "decision": "HOLD",
+        "defect": "contamination",
+        "box_iou": 0.5077
+      },
+      {
+        "angle": 0,
+        "image": "contamination/011.png",
+        "decision": "HOLD",
+        "defect": "contamination",
+        "box_iou": 0.8343
+      },
+      {
+        "angle": 0,
+        "image": "contamination/012.png",
+        "decision": "HOLD",
+        "defect": "contamination",
+        "box_iou": 0.8895
+      },
+      {
+        "angle": 0,
+        "image": "contamination/015.png",
+        "decision": "HOLD",
+        "defect": "contamination",
+        "box_iou": 0.0814
+      },
+      {
+        "angle": 0,
+        "image": "contamination/016.png",
+        "decision": "HOLD",
+        "defect": "contamination",
+        "box_iou": 0.6945
+      },
+      {
+        "angle": 0,
+        "image": "contamination/018.png",
+        "decision": "RETAKE",
+        "defect": "image quality"
+      },
+      {
+        "angle": 0,
+        "image": "contamination/019.png",
+        "decision": "HOLD",
+        "defect": "contamination",
+        "box_iou": 0.2221
+      },
+      {
+        "angle": 0,
+        "image": "contamination/020.png",
+        "decision": "HOLD",
+        "defect": "contamination",
+        "box_iou": 0.8585
+      },
+      {
+        "angle": 0,
+        "image": "good/002.png",
+        "decision": "PASS",
+        "defect": "none"
+      },
+      {
+        "angle": 0,
+        "image": "good/003.png",
+        "decision": "PASS",
+        "defect": "none"
+      },
+      {
+        "angle": 0,
+        "image": "good/004.png",
+        "decision": "PASS",
+        "defect": "none"
+      },
+      {
+        "angle": 0,
+        "image": "good/005.png",
+        "decision": "PASS",
+        "defect": "none"
+      },
+      {
+        "angle": 0,
+        "image": "good/006.png",
+        "decision": "PASS",
+        "defect": "none"
+      },
+      {
+        "angle": 0,
+        "image": "good/007.png",
+        "decision": "PASS",
+        "defect": "none"
+      },
+      {
+        "angle": 0,
+        "image": "good/008.png",
+        "decision": "PASS",
+        "defect": "none"
+      },
+      {
+        "angle": 0,
+        "image": "good/009.png",
+        "decision": "PASS",
+        "defect": "none"
+      },
+      {
+        "angle": 0,
+        "image": "good/010.png",
+        "decision": "PASS",
+        "defect": "none"
+      },
+      {
+        "angle": 0,
+        "image": "good/011.png",
+        "decision": "PASS",
+        "defect": "none"
+      },
+      {
+        "angle": 0,
+        "image": "good/012.png",
+        "decision": "PASS",
+        "defect": "none"
+      },
+      {
+        "angle": 0,
+        "image": "good/013.png",
+        "decision": "PASS",
+        "defect": "none"
+      },
+      {
+        "angle": 0,
+        "image": "good/014.png",
+        "decision": "PASS",
+        "defect": "none"
+      },
+      {
+        "angle": 0,
+        "image": "good/015.png",
+        "decision": "PASS",
+        "defect": "none"
+      },
+      {
+        "angle": 0,
+        "image": "good/016.png",
+        "decision": "PASS",
+        "defect": "none"
+      },
+      {
+        "angle": 0,
+        "image": "good/017.png",
+        "decision": "PASS",
+        "defect": "none"
+      },
+      {
+        "angle": 0,
+        "image": "good/018.png",
+        "decision": "PASS",
+        "defect": "none"
+      },
+      {
+        "angle": 0,
+        "image": "good/019.png",
+        "decision": "PASS",
+        "defect": "none"
+      },
+      {
+        "angle": 90,
+        "image": "broken_large/003.png",
+        "decision": "HOLD",
+        "defect": "contamination"
+      },
+      {
+        "angle": 90,
+        "image": "broken_large/004.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 90,
+        "image": "broken_large/007.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 90,
+        "image": "broken_large/008.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 90,
+        "image": "broken_large/011.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 90,
+        "image": "broken_large/012.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 90,
+        "image": "broken_large/015.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 90,
+        "image": "broken_large/016.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 90,
+        "image": "broken_large/019.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 90,
+        "image": "broken_small/003.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 90,
+        "image": "broken_small/004.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 90,
+        "image": "broken_small/007.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 90,
+        "image": "broken_small/008.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 90,
+        "image": "broken_small/011.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 90,
+        "image": "broken_small/012.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 90,
+        "image": "broken_small/015.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 90,
+        "image": "broken_small/016.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 90,
+        "image": "broken_small/019.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 90,
+        "image": "broken_small/020.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 90,
+        "image": "contamination/003.png",
+        "decision": "PASS",
+        "defect": "none"
+      },
+      {
+        "angle": 90,
+        "image": "contamination/004.png",
+        "decision": "HOLD",
+        "defect": "contamination"
+      },
+      {
+        "angle": 90,
+        "image": "contamination/007.png",
+        "decision": "HOLD",
+        "defect": "contamination"
+      },
+      {
+        "angle": 90,
+        "image": "contamination/008.png",
+        "decision": "HOLD",
+        "defect": "contamination"
+      },
+      {
+        "angle": 90,
+        "image": "contamination/011.png",
+        "decision": "HOLD",
+        "defect": "contamination"
+      },
+      {
+        "angle": 90,
+        "image": "contamination/012.png",
+        "decision": "HOLD",
+        "defect": "contamination"
+      },
+      {
+        "angle": 90,
+        "image": "contamination/015.png",
+        "decision": "HOLD",
+        "defect": "contamination"
+      },
+      {
+        "angle": 90,
+        "image": "contamination/016.png",
+        "decision": "HOLD",
+        "defect": "contamination"
+      },
+      {
+        "angle": 90,
+        "image": "contamination/018.png",
+        "decision": "RETAKE",
+        "defect": "image quality"
+      },
+      {
+        "angle": 90,
+        "image": "contamination/019.png",
+        "decision": "HOLD",
+        "defect": "contamination"
+      },
+      {
+        "angle": 90,
+        "image": "contamination/020.png",
+        "decision": "HOLD",
+        "defect": "contamination"
+      },
+      {
+        "angle": 90,
+        "image": "good/002.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 90,
+        "image": "good/003.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 90,
+        "image": "good/004.png",
+        "decision": "PASS",
+        "defect": "none"
+      },
+      {
+        "angle": 90,
+        "image": "good/005.png",
+        "decision": "HOLD",
+        "defect": "contamination"
+      },
+      {
+        "angle": 90,
+        "image": "good/006.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 90,
+        "image": "good/007.png",
+        "decision": "PASS",
+        "defect": "none"
+      },
+      {
+        "angle": 90,
+        "image": "good/008.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 90,
+        "image": "good/009.png",
+        "decision": "PASS",
+        "defect": "none"
+      },
+      {
+        "angle": 90,
+        "image": "good/010.png",
+        "decision": "PASS",
+        "defect": "none"
+      },
+      {
+        "angle": 90,
+        "image": "good/011.png",
+        "decision": "PASS",
+        "defect": "none"
+      },
+      {
+        "angle": 90,
+        "image": "good/012.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 90,
+        "image": "good/013.png",
+        "decision": "HOLD",
+        "defect": "contamination"
+      },
+      {
+        "angle": 90,
+        "image": "good/014.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 90,
+        "image": "good/015.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 90,
+        "image": "good/016.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 90,
+        "image": "good/017.png",
+        "decision": "HOLD",
+        "defect": "contamination"
+      },
+      {
+        "angle": 90,
+        "image": "good/018.png",
+        "decision": "PASS",
+        "defect": "none"
+      },
+      {
+        "angle": 90,
+        "image": "good/019.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 180,
+        "image": "broken_large/003.png",
+        "decision": "HOLD",
+        "defect": "contamination"
+      },
+      {
+        "angle": 180,
+        "image": "broken_large/004.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 180,
+        "image": "broken_large/007.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 180,
+        "image": "broken_large/008.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 180,
+        "image": "broken_large/011.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 180,
+        "image": "broken_large/012.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 180,
+        "image": "broken_large/015.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 180,
+        "image": "broken_large/016.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 180,
+        "image": "broken_large/019.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 180,
+        "image": "broken_small/003.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 180,
+        "image": "broken_small/004.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 180,
+        "image": "broken_small/007.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 180,
+        "image": "broken_small/008.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 180,
+        "image": "broken_small/011.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 180,
+        "image": "broken_small/012.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 180,
+        "image": "broken_small/015.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 180,
+        "image": "broken_small/016.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 180,
+        "image": "broken_small/019.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 180,
+        "image": "broken_small/020.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 180,
+        "image": "contamination/003.png",
+        "decision": "HOLD",
+        "defect": "contamination"
+      },
+      {
+        "angle": 180,
+        "image": "contamination/004.png",
+        "decision": "HOLD",
+        "defect": "contamination"
+      },
+      {
+        "angle": 180,
+        "image": "contamination/007.png",
+        "decision": "HOLD",
+        "defect": "contamination"
+      },
+      {
+        "angle": 180,
+        "image": "contamination/008.png",
+        "decision": "HOLD",
+        "defect": "contamination"
+      },
+      {
+        "angle": 180,
+        "image": "contamination/011.png",
+        "decision": "HOLD",
+        "defect": "contamination"
+      },
+      {
+        "angle": 180,
+        "image": "contamination/012.png",
+        "decision": "HOLD",
+        "defect": "contamination"
+      },
+      {
+        "angle": 180,
+        "image": "contamination/015.png",
+        "decision": "HOLD",
+        "defect": "contamination"
+      },
+      {
+        "angle": 180,
+        "image": "contamination/016.png",
+        "decision": "HOLD",
+        "defect": "contamination"
+      },
+      {
+        "angle": 180,
+        "image": "contamination/018.png",
+        "decision": "RETAKE",
+        "defect": "image quality"
+      },
+      {
+        "angle": 180,
+        "image": "contamination/019.png",
+        "decision": "HOLD",
+        "defect": "contamination"
+      },
+      {
+        "angle": 180,
+        "image": "contamination/020.png",
+        "decision": "HOLD",
+        "defect": "contamination"
+      },
+      {
+        "angle": 180,
+        "image": "good/002.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 180,
+        "image": "good/003.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 180,
+        "image": "good/004.png",
+        "decision": "HOLD",
+        "defect": "contamination"
+      },
+      {
+        "angle": 180,
+        "image": "good/005.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 180,
+        "image": "good/006.png",
+        "decision": "HOLD",
+        "defect": "contamination"
+      },
+      {
+        "angle": 180,
+        "image": "good/007.png",
+        "decision": "PASS",
+        "defect": "none"
+      },
+      {
+        "angle": 180,
+        "image": "good/008.png",
+        "decision": "HOLD",
+        "defect": "contamination"
+      },
+      {
+        "angle": 180,
+        "image": "good/009.png",
+        "decision": "PASS",
+        "defect": "none"
+      },
+      {
+        "angle": 180,
+        "image": "good/010.png",
+        "decision": "PASS",
+        "defect": "none"
+      },
+      {
+        "angle": 180,
+        "image": "good/011.png",
+        "decision": "HOLD",
+        "defect": "contamination"
+      },
+      {
+        "angle": 180,
+        "image": "good/012.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 180,
+        "image": "good/013.png",
+        "decision": "HOLD",
+        "defect": "contamination"
+      },
+      {
+        "angle": 180,
+        "image": "good/014.png",
+        "decision": "HOLD",
+        "defect": "contamination"
+      },
+      {
+        "angle": 180,
+        "image": "good/015.png",
+        "decision": "HOLD",
+        "defect": "contamination"
+      },
+      {
+        "angle": 180,
+        "image": "good/016.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 180,
+        "image": "good/017.png",
+        "decision": "HOLD",
+        "defect": "contamination"
+      },
+      {
+        "angle": 180,
+        "image": "good/018.png",
+        "decision": "HOLD",
+        "defect": "contamination"
+      },
+      {
+        "angle": 180,
+        "image": "good/019.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 270,
+        "image": "broken_large/003.png",
+        "decision": "HOLD",
+        "defect": "contamination"
+      },
+      {
+        "angle": 270,
+        "image": "broken_large/004.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 270,
+        "image": "broken_large/007.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 270,
+        "image": "broken_large/008.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 270,
+        "image": "broken_large/011.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 270,
+        "image": "broken_large/012.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 270,
+        "image": "broken_large/015.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 270,
+        "image": "broken_large/016.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 270,
+        "image": "broken_large/019.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 270,
+        "image": "broken_small/003.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 270,
+        "image": "broken_small/004.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 270,
+        "image": "broken_small/007.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 270,
+        "image": "broken_small/008.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 270,
+        "image": "broken_small/011.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 270,
+        "image": "broken_small/012.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 270,
+        "image": "broken_small/015.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 270,
+        "image": "broken_small/016.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 270,
+        "image": "broken_small/019.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 270,
+        "image": "broken_small/020.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 270,
+        "image": "contamination/003.png",
+        "decision": "HOLD",
+        "defect": "contamination"
+      },
+      {
+        "angle": 270,
+        "image": "contamination/004.png",
+        "decision": "HOLD",
+        "defect": "contamination"
+      },
+      {
+        "angle": 270,
+        "image": "contamination/007.png",
+        "decision": "HOLD",
+        "defect": "contamination"
+      },
+      {
+        "angle": 270,
+        "image": "contamination/008.png",
+        "decision": "HOLD",
+        "defect": "contamination"
+      },
+      {
+        "angle": 270,
+        "image": "contamination/011.png",
+        "decision": "HOLD",
+        "defect": "contamination"
+      },
+      {
+        "angle": 270,
+        "image": "contamination/012.png",
+        "decision": "HOLD",
+        "defect": "contamination"
+      },
+      {
+        "angle": 270,
+        "image": "contamination/015.png",
+        "decision": "HOLD",
+        "defect": "contamination"
+      },
+      {
+        "angle": 270,
+        "image": "contamination/016.png",
+        "decision": "HOLD",
+        "defect": "contamination"
+      },
+      {
+        "angle": 270,
+        "image": "contamination/018.png",
+        "decision": "RETAKE",
+        "defect": "image quality"
+      },
+      {
+        "angle": 270,
+        "image": "contamination/019.png",
+        "decision": "HOLD",
+        "defect": "contamination"
+      },
+      {
+        "angle": 270,
+        "image": "contamination/020.png",
+        "decision": "HOLD",
+        "defect": "contamination"
+      },
+      {
+        "angle": 270,
+        "image": "good/002.png",
+        "decision": "HOLD",
+        "defect": "contamination"
+      },
+      {
+        "angle": 270,
+        "image": "good/003.png",
+        "decision": "HOLD",
+        "defect": "contamination"
+      },
+      {
+        "angle": 270,
+        "image": "good/004.png",
+        "decision": "HOLD",
+        "defect": "contamination"
+      },
+      {
+        "angle": 270,
+        "image": "good/005.png",
+        "decision": "HOLD",
+        "defect": "contamination"
+      },
+      {
+        "angle": 270,
+        "image": "good/006.png",
+        "decision": "HOLD",
+        "defect": "contamination"
+      },
+      {
+        "angle": 270,
+        "image": "good/007.png",
+        "decision": "HOLD",
+        "defect": "contamination"
+      },
+      {
+        "angle": 270,
+        "image": "good/008.png",
+        "decision": "HOLD",
+        "defect": "contamination"
+      },
+      {
+        "angle": 270,
+        "image": "good/009.png",
+        "decision": "HOLD",
+        "defect": "contamination"
+      },
+      {
+        "angle": 270,
+        "image": "good/010.png",
+        "decision": "HOLD",
+        "defect": "contamination"
+      },
+      {
+        "angle": 270,
+        "image": "good/011.png",
+        "decision": "HOLD",
+        "defect": "contamination"
+      },
+      {
+        "angle": 270,
+        "image": "good/012.png",
+        "decision": "PASS",
+        "defect": "none"
+      },
+      {
+        "angle": 270,
+        "image": "good/013.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 270,
+        "image": "good/014.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 270,
+        "image": "good/015.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 270,
+        "image": "good/016.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 270,
+        "image": "good/017.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      },
+      {
+        "angle": 270,
+        "image": "good/018.png",
+        "decision": "HOLD",
+        "defect": "contamination"
+      },
+      {
+        "angle": 270,
+        "image": "good/019.png",
+        "decision": "HOLD",
+        "defect": "rim damage"
+      }
+    ]
+  },
+  "artifact_sha256": {
+    "advisor.py": "fc3fbc2f2d6daead086319b16363a19f3cabe347feae0b0a5b29fa4d90541212",
+    "app.py": "424474244d32ee45bdc6a67ff1f499133b90a627efbaf4ea9db00e05175167af",
+    "jobs.py": "bbc644c51536e2d45a198d5ad01d27d30f35bf2b9a9486a5dad77cc69ccfb8c0",
+    "vision.py": "1c792b7a9374c194e2223df711d359cfff5f98ca4d1b8ff4ff5814acf55caa2a",
+    "surface.py": "444fc46bb97a3f1d41aab1fa23cfa90dd0f49e94c8ed20dc8ad843d5b919fb2a",
+    "index.html": "930a2a2b24af4198e02934c9b5ef3541c687b3ed4b0f2e0db49575c5496993ef",
+    "reference.npz": "aa45c82248ec9cde3130e3e490b2985185d7fae8a380ac33a9bbf1e6a6e45560",
+    "surface.joblib": "51b9a4ef277eca3958bd7c5b3dde63cd058737d4a3f59c38ac5505a26a28aa74",
+    "texture.npz": "b5ac34b797ad4c07f6cffc626f672ef748afa10768aeb085c755251fddf44ab3"
+  },
+  "packaging": {
+    "source_folder": "ps5-inspector",
+    "demo_location": "PS5-demo.mp4 in parent directory",
+    "demo_format": "H.264, 1440 x 900, 72.52 seconds",
+    "report": "README.md",
+    "github_and_form": "No Git repository found at project root and no submission receipt seen in reviewed package. External submission status unverified."
+  }
+}

@@ -1,0 +1,14 @@
+*
+!*.py
+!index.html
+!reference.npz
+!samples
+samples/*
+!samples/*.mp4
+!samples/*.png
+!samples/*.txt
+!surface.joblib
+!texture.npz
+!results
+results/*
+!results/external-v3.json

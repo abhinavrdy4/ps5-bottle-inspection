@@ -1,0 +1,8 @@
+models/
+results/*.sqlite3*
+__pycache__/
+.DS_Store
+results/*.advisor.lock
+/external-photos/
+/bottle/
+/retrained/

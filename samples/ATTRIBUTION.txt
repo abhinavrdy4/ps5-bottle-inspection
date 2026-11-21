@@ -1,0 +1,41 @@
+Attribution
+-----------
+If you use the dataset in scientific work, please cite:
+
+Paul Bergmann, Michael Fauser, David Sattlegger, and Carsten Steger,
+"A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection",
+IEEE Conference on Computer Vision and Pattern Recognition, 2019
+
+
+License
+-------
+Copyright 2019 MVTec Software GmbH
+
+This work is licensed under a Creative Commons 
+Attribution-NonCommercial-ShareAlike 4.0 International License.
+
+You should have received a copy of the license along with this work.
+If not, see <http://creativecommons.org/licenses/by-nc-sa/4.0/>.
+
+For using the data in a way that falls under the commercial use clause
+of the license, please contact us.
+
+
+Contact
+-------
+If you have any questions or comments about the dataset, feel free to
+contact us via: paul.bergmann@mvtec.com, fauser@mvtec.com,
+sattlegger@mvtec.com, steger@mvtec.com
+Prototype sample mapping (unchanged PNG files)
+part-01.png = bottle/test/good/000.png
+part-02.png = bottle/test/broken_small/000.png
+part-03.png = bottle/test/contamination/000.png
+part-04.png = bottle/test/broken_large/000.png
+
+belt-replay.mp4 is a staged derivative of these MVTec images under CC BY-NC-SA 4.0.
+The replay resizes the original photos, adds empty white-belt intervals and encodes
+them as video. Arrival order: part-02, part-03, part-01, part-04, part-01.
+
+part-05.png = bottle/test/contamination/019.png (unchanged low-contrast sample).
+
+brief-arrival.mp4 uses part-01, part-03 and part-02 in that order under the same CC BY-NC-SA 4.0 license. Part-03 is shifted right and appears for six frames at 25 fps. The clip resizes still images and inserts blank frames.

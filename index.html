@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bottle inspection · PS5</title>
+<style>
+:root{color-scheme:light;--ink:#16342f;--muted:#536a64;--line:#ced8d2;--paper:#f5f6ef;--green:#215e4d;--amber:#ffc266}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}header{background:#15352f;color:#eef5ee;padding:16px clamp(18px,5vw,85px);display:flex;align-items:center;gap:14px;font-size:14px}header strong{font-size:18px;letter-spacing:-.5px}header span{margin-left:auto;color:#c2dfd1}.mark{width:22px;height:22px;border:3px solid #bbd6a5;border-radius:50%;box-shadow:inset 0 0 0 3px #15352f,inset 0 0 0 5px #bbd6a5}main{max-width:1400px;margin:auto;padding:clamp(20px,3.4vw,56px) clamp(18px,5vw,85px)}h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,4.2vw,60px);letter-spacing:-.065em;line-height:1.05}h2{font-size:21px;letter-spacing:-.04em}h3,.label,th{font-weight:650;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}.toolbar,.panel-head,.actions,.summary{display:flex;align-items:center;gap:10px}.toolbar{flex-wrap:wrap;margin:24px 0 16px}.toolbar select,button,.upload{border:1px solid var(--line);border-radius:5px;padding:10px 14px;background:white;font:inherit;font-size:14px;color:inherit}button,.upload,select{cursor:pointer}.primary{background:var(--green);color:white;border-color:var(--green);font-weight:600}button:hover,.upload:hover{filter:brightness(.94)}button:disabled{opacity:.6;cursor:wait}.status{font-size:13px;color:var(--muted)}.grid{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}.panel,.history{background:#fff;border:1px solid var(--line);border-radius:9px;overflow:hidden}.panel-head{padding:15px 20px;justify-content:space-between;border-bottom:1px solid var(--line)}.panel-head span,.detail span,.foot{font-size:12px;color:var(--muted)}.camera{height:clamp(260px,32vw,430px);background:#202c29;display:grid;place-items:center;position:relative}.picture{position:relative;line-height:0;max-width:100%;max-height:100%}.picture img{max-width:100%;max-height:clamp(260px,32vw,430px);object-fit:contain;display:block}#box{position:absolute;border:3px solid #f59e0b;box-shadow:0 0 0 1px #372a1c}.camera>p{color:#bed0c4}.summary{justify-content:space-between;padding:24px 22px 5px}.badge{display:inline-block;border-radius:5px;background:#e1f3e7;color:#235d40;padding:6px 10px;font-weight:700;font-size:13px}.hold{background:#ffe3b2;color:#6b3900}.retake{background:#e6e5fa;color:#47397e}#cue{font-size:14px;color:#35584e;font-weight:600;margin:8px 0}#cue:empty{display:none}#defect{font-size:clamp(24px,3vw,41px);text-transform:capitalize;letter-spacing:-.05em;padding:7px 22px 19px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;margin:0 22px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}dt{font-size:12px;color:var(--muted)}dd{margin:4px 0 0;font-size:17px}.advice{padding:19px 22px}.advice p{font-size:17px;line-height:1.5;margin:7px 0}.advice small,.foot{color:var(--muted);font-size:12px}.history{margin-top:20px;overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;text-align:left}th,td{padding:10px 20px;border-bottom:1px solid #e5ebe7}td{white-space:nowrap}tbody tr:last-child td{border:0}tbody tr[aria-current=true]{background:#edf3e9}.record{background:none;padding:3px 0;border:0;text-decoration:underline;text-underline-offset:3px}.foot{margin-top:18px}#upload{position:absolute;width:1px;height:1px;opacity:0}#upload:focus-visible+.upload{outline:2px solid}.error{color:#9b3a16}@media(max-width:780px){.grid{grid-template-columns:1fr}.toolbar{gap:7px}header{padding:14px 18px}.camera{height:270px}.picture img{max-height:270px}th,td{padding:9px 12px}.detail{display:none}}
+</style>
+<header><i class="mark" aria-hidden="true"></i><strong>Inspection station</strong><span>PS5 &nbsp; / &nbsp; Built with Llama</span></header>
+<main><h1>Bottle inspection</h1>
+<form class="toolbar" id="controls"><select id="sample" aria-label="Sample bottle"><option value="part-01.png">Sample bottle 01</option><option value="part-02.png">Sample bottle 02</option><option value="part-03.png">Sample bottle 03</option><option value="part-04.png">Sample bottle 04</option><option value="part-05.png">Sample bottle 05</option></select><button class="primary" type="submit">Inspect sample</button><input type="file" id="upload" accept="image/png,image/jpeg"><label class="upload" for="upload">Inspect photo…</label><span id="status" class="status" role="status"></span></form>
+<section class="grid"><div class="panel"><div class="panel-head"><h2>Inspection image</h2><span id="source">No image selected</span></div><div class="camera"><p id="empty">Inspect a sample or load a bottle photo.</p><div class="picture" id="picture" hidden><img id="photo" alt="Inspected bottle"><div id="box" hidden></div></div></div></div>
+<div class="panel"><div class="summary"><h3>Inspection result</h3><span class="badge" id="decision">Ready</span></div><h2 id="defect">Awaiting sample</h2><dl class="fields"><div><dt>Severity</dt><dd id="severity">—</dd></div><div><dt>Location</dt><dd id="region">—</dd></div><div><dt>Anomaly score / limit</dt><dd id="score">—</dd></div><div><dt>Vision latency</dt><dd id="latency">—</dd></div></dl><div class="advice"><h3>Operator advice</h3><p id="cue"></p><p id="advice">—</p><small id="engine"></small><button type="button" id="retry" hidden>Generate advice</button></div></div></section>
+<section class="history"><div class="panel-head"><h2>Inspection log</h2><div class="actions"><span id="viewMode">Live · latest 100</span><button type="button" id="resume" hidden>Return to live</button></div></div><table><thead><tr><th>Local time</th><th>Image</th><th>Result</th><th>Finding</th><th>Severity</th></tr></thead><tbody id="log"></tbody></table></section>
+<p class="foot">Reference photos · MVTec AD bottle dataset, © 2019 MVTec Software GmbH · CC BY-NC-SA 4.0</p></main>
+<script>
+const el=id=>document.getElementById(id);
+let active=null,records=[],busy=false,pinned=null;
+function display(r){
+ active=r.id;el('empty').hidden=true;el('picture').hidden=false;if(el('photo').getAttribute('src')!=='/preview/'+r.id)el('photo').src='/preview/'+r.id;
+ el('source').textContent=r.source;el('decision').textContent=r.decision;
+ el('decision').className='badge'+(r.decision==='HOLD'?' hold':r.decision==='RETAKE'?' retake':'');
+ el('defect').textContent=r.decision==='RETAKE'?'Retake image':r.defect==='none'?'No defect detected':r.defect;
+ el('severity').textContent=r.severity+(r.rim_degrees?' · '+r.rim_degrees+'° of rim':'');el('region').textContent=[r.region,r.clock].filter(Boolean).join(' · ')||'—';
+ el('score').textContent=r.score==null?'—':r.score+' / '+r.threshold;el('latency').textContent=r.vision_ms+' ms';
+ const box=el('box');box.hidden=!r.box;
+ if(r.box){const [x,y,x2,y2]=r.box;Object.assign(box.style,{left:(100*x/r.width)+'%',top:(100*y/r.height)+'%',width:(100*(x2-x)/r.width)+'%',height:(100*(y2-y)/r.height)+'%'});}
+ el('cue').textContent=r.advice?.inspection_cue||(r.decision==='HOLD'&&r.clock?'Hold for '+r.severity+'-severity '+r.defect+'. Reinspect the '+r.region+' · '+r.clock+'.':'');
+ el('advice').textContent=r.quality_reason||r.advice?.text||(r.advice?.generated_text_accepted===false?'Generated wording withheld after checking against the finding.': r.decision==='PASS'?'No hold required.':r.advice_status==='unavailable'?'Advice unavailable. Hold remains in effect.':'Awaiting local Llama advice.');
+ el('engine').textContent=r.advice?(r.advice.selection?'Action selected by ':'')+r.advice.source+' · '+(r.advice.response_ms/1000).toFixed(1)+' s':'';
+ el('retry').hidden=r.advice_status!=='unavailable'||busy;
+ for(const tr of el('log').rows)tr.setAttribute('aria-current',String(tr.dataset.key===r.id));
+}
+let refreshTicket=0;
+function showSelection(){
+ const selected=pinned ? records.find(r=>r.id===pinned.id)||pinned : records[0];
+ if(pinned && selected)pinned=selected;
+ el('resume').hidden=!pinned;
+ el('viewMode').textContent=pinned?'Viewing history':'Live · latest 100';
+ if(selected)display(selected);
+}
+el('resume').onclick=()=>{pinned=null;showSelection();};
+async function refresh(){
+ const ticket=++refreshTicket;
+ const res=await fetch('/api/log');if(!res.ok)throw Error('Could not read log.');
+ const next=await res.json();if(ticket!==refreshTicket)return;records=next;el('log').replaceChildren();
+ for(const r of records){
+  const row=el('log').insertRow();row.dataset.key=r.id;
+  row.insertCell().textContent=new Date(r.time).toLocaleTimeString();const btn=document.createElement('button');
+  btn.className='record';btn.textContent=r.source;btn.onclick=()=>{pinned=r;showSelection();};row.insertCell().append(btn);
+  for(const v of [r.decision,r.defect,r.severity])row.insertCell().textContent=v;
+ }
+ showSelection();
+}
+function state(value,msg){busy=value;el('controls').querySelector('button').disabled=value;el('upload').disabled=value;el('retry').disabled=value;el('status').textContent=msg;}
+async function advise(key){
+ const res=await fetch('/api/advice/'+key,{method:'POST'});await refresh();
+ if(!res.ok)throw Error('Advice failed. Inspection saved. Retry from the result.');
+}
+async function inspect(data){
+ if(busy)return;
+ state(true,'Inspecting…');
+ try{
+  const res=await fetch('/api/inspect',{method:'POST',body:data});
+  if(!res.ok){const e=await res.json().catch(()=>({}));throw Error(e.error||'Image rejected.');}
+  const r=await res.json();pinned=null;await refresh();
+  state(false,r.decision==='HOLD'?'Hold saved. Next bottle ready to inspect.':'Inspection saved.');
+ }catch(e){state(false,e.message);}
+ finally{const r=records.find(r=>r.id===active);if(r)display(r);}
+}
+el('controls').onsubmit=e=>{e.preventDefault();const f=new FormData();f.append('sample',el('sample').value);inspect(f);};
+el('upload').onchange=e=>{if(!e.target.files.length)return;const f=new FormData();f.append('image',e.target.files[0]);inspect(f);e.target.value='';};
+el('retry').onclick=async()=>{state(true,'Generating advice…');try{await advise(active);state(false,'Advice saved.');}catch(e){state(false,e.message);}finally{showSelection();}};
+refresh().catch(e=>state(false,e.message));
+async function poll(){
+ try{await refresh();}catch{}
+ setTimeout(poll,1000);
+}
+setTimeout(poll,1000);
+</script></html>

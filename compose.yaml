@@ -1,0 +1,10 @@
+services:
+  station:
+    build: .
+    image: ps5-inspector:local
+    platform: linux/arm64
+    ports:
+      - "127.0.0.1:${PS5_PORT:-8765}:8080"
+    volumes:
+      - ./models:/app/models:ro
+      - ./results:/app/results

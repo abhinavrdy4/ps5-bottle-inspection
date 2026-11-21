@@ -1,0 +1,99 @@
+{
+  "platform": "Linux aarch64",
+  "images": 48,
+  "comparison": {
+    "all": {
+      "baseline": {
+        "n": 48,
+        "false_holds": 0,
+        "defects_passed": 3,
+        "contamination_total": 11,
+        "contamination_held": 8,
+        "contamination_named": 7
+      },
+      "current": {
+        "n": 48,
+        "false_holds": 0,
+        "defects_passed": 1,
+        "contamination_total": 11,
+        "contamination_held": 9,
+        "contamination_named": 9
+      }
+    },
+    "previously_flagged_errors": {
+      "baseline": {
+        "n": 4,
+        "contamination_total": 4,
+        "contamination_held": 1,
+        "contamination_named": 0,
+        "false_holds": 0,
+        "defects_passed": 3
+      },
+      "current": {
+        "n": 4,
+        "contamination_total": 4,
+        "contamination_held": 2,
+        "contamination_named": 2,
+        "false_holds": 0,
+        "defects_passed": 1
+      }
+    },
+    "remaining": {
+      "baseline": {
+        "n": 44,
+        "false_holds": 0,
+        "defects_passed": 0,
+        "contamination_total": 7,
+        "contamination_held": 7,
+        "contamination_named": 7
+      },
+      "current": {
+        "n": 44,
+        "false_holds": 0,
+        "defects_passed": 0,
+        "contamination_total": 7,
+        "contamination_held": 7,
+        "contamination_named": 7
+      }
+    }
+  },
+  "tp": 28,
+  "tn": 18,
+  "fp": 0,
+  "fn": 1,
+  "precision": 1.0,
+  "recall_among_assessed": 0.9655,
+  "fraction_all_defective_held": 0.9333,
+  "f1_among_assessed": 0.9825,
+  "correct_type_or_good": 45,
+  "retakes": [
+    "contamination/018.png"
+  ],
+  "severity_by_label": {
+    "broken_large/high": 9,
+    "broken_small/high": 2,
+    "broken_small/medium": 8
+  },
+  "contamination": {
+    "none": 1,
+    "contamination": 9,
+    "retake": 1
+  },
+  "box_overlaps_mask": 27,
+  "boxes_evaluated": 28,
+  "vision_ms_p50": 45.32,
+  "vision_ms_p95": 86.17,
+  "vision_images_per_second": 19.36,
+  "errors": [
+    {
+      "image": "broken_large/003.png",
+      "actual": "rim damage",
+      "predicted": "contamination"
+    },
+    {
+      "image": "contamination/003.png",
+      "actual": "contamination",
+      "predicted": "none"
+    }
+  ]
+}

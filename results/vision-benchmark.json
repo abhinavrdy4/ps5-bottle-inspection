@@ -1,0 +1,39 @@
+{
+  "platform": "Linux aarch64",
+  "images": 75,
+  "tp": 54,
+  "tn": 18,
+  "fp": 0,
+  "fn": 3,
+  "precision": 1.0,
+  "recall": 0.9474,
+  "f1": 0.973,
+  "correct_type_or_good": 71,
+  "box_overlaps_mask": 54,
+  "boxes_evaluated": 54,
+  "vision_ms_p50": 14.84,
+  "vision_ms_p95": 30.75,
+  "vision_images_per_second": 58.3,
+  "errors": [
+    {
+      "image": "contamination/003.png",
+      "actual": "contamination",
+      "predicted": "none"
+    },
+    {
+      "image": "contamination/004.png",
+      "actual": "contamination",
+      "predicted": "none"
+    },
+    {
+      "image": "contamination/018.png",
+      "actual": "contamination",
+      "predicted": "rim damage"
+    },
+    {
+      "image": "contamination/019.png",
+      "actual": "contamination",
+      "predicted": "none"
+    }
+  ]
+}
