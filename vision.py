@@ -2,7 +2,6 @@
 
 from pathlib import Path
 
-import joblib
 import numpy as np
 from PIL import Image, ImageOps
 from scipy import ndimage as nd
@@ -74,7 +73,10 @@ class Detector:
         self.threshold = float(threshold)
 
     @classmethod
-    def load(cls, path):
+    def load(cls, path, forest=None):
+        if forest is None:
+            import joblib
+            forest = joblib.load(Path(path).with_name("surface.joblib"))
         with (
             np.load(path, allow_pickle=False) as f,
             np.load(Path(path).with_name("texture.npz")) as tex,
@@ -83,7 +85,7 @@ class Detector:
                 f["center"],
                 f["spread"],
                 f["threshold"],
-                joblib.load(Path(path).with_name("surface.joblib")),
+                forest,
                 (tex["center"], float(tex["limit"])),
             )
 

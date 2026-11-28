@@ -1,0 +1,51 @@
+1
+00:00:00,000 --> 00:00:06,000
+This demonstration uses two ARM64 Android emulators on an Apple Silicon Mac.
+
+2
+00:00:06,000 --> 00:00:13,000
+The intact bottle passes. Next, the operator selects a bottle with a small rim break.
+
+3
+00:00:13,000 --> 00:00:21,000
+The detector places the bottle on HOLD and marks medium-severity damage at 8 o’clock.
+
+4
+00:00:21,000 --> 00:00:30,000
+Llama recommends a second inspection of the rim at 8 o’clock.
+
+5
+00:00:30,000 --> 00:00:40,000
+The operator opens a blank image from Android storage.
+
+6
+00:00:40,000 --> 00:00:49,000
+The blank image triggers RETAKE. The operator can now supply a usable view.
+
+7
+00:00:49,000 --> 00:00:57,000
+Opening the rotated image checks whether the marked defect follows the bottle.
+
+8
+00:00:57,000 --> 00:01:08,000
+The original 8 o’clock chip now appears at 5 o’clock. Local Llama advice uses that location.
+
+9
+00:01:08,000 --> 00:01:18,000
+History lists each inspection, including the blank frame and the rotated bottle.
+
+10
+00:01:18,000 --> 00:01:30,000
+The saved action calls for magnifying the highlighted patch to distinguish residue from glare.
+
+11
+00:01:30,000 --> 00:01:42,000
+Android shows airplane mode on. The APK requests no Internet permission.
+
+12
+00:01:42,000 --> 00:01:51,000
+Across both profiles, Llama returned an accepted action for all ten HOLD decisions.
+
+13
+00:01:51,000 --> 00:02:00,000
+These are emulator measurements. Physical camera and production-line performance still need validation.

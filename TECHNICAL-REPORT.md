@@ -1,10 +1,10 @@
 # Bottle-mouth inspection on Arm
 
-Bharat AI-SoC Challenge 2026–27 · PS5 · Phase 1 · 21 November 2026
+Bharat AI-SoC Challenge 2026–27 · PS5 · Phase 1 · 21 November 2026 · Android tests added 28 November 2026
 
 ## Inspection workflow
 
-The prototype checks a single, top-down bottle mouth for rim damage and contamination. A good view yields PASS or HOLD. An unsuitable view yields RETAKE with a reason. Each hold includes a defect type, project-defined severity, marked region and clock position. A stored preview lets the operator revisit the decision. The build runs on the Apple Silicon CPU in a Docker Desktop Linux ARM64 VM. Raspberry Pi, physical conveyor throughput and power draw remain unmeasured.
+The prototype checks a single, top-down bottle mouth for rim damage and contamination. A good view yields PASS or HOLD. An unsuitable view yields RETAKE with a reason. Each hold includes a defect type, project-defined severity, marked region and clock position. A stored preview lets the operator revisit the decision. The original station runs in a Linux ARM64 VM on Apple Silicon. The Android app runs the same detector and Llama export inside each guest. Raspberry Pi, physical conveyor throughput and power draw remain unmeasured.
 
 **Vision.** The detector aligns the bottle outline and compares the lighting pattern with a normal training reference at four quarter turns. It combines a 160-pixel grayscale template, a 32-tree classifier on 320-pixel color crops, and fine texture on a 480-pixel sealing-rim crop. It maps boxes and clock positions back to the displayed image. Contamination is high severity. Breaks spanning at least 90° of supported rim sectors are high severity. Smaller breaks are medium. These rules need validation against the factory's acceptance standard.
 
@@ -23,6 +23,17 @@ The prototype checks a single, top-down bottle mouth for rim damage and contamin
 The clips stage still photographs with timed gaps. The first two advisories reached CLI output before bottle four. The dashboard follows the latest result until the operator selects history. A second replay took 11.96 s from inspection to advice. An earlier loaded run took 42–44 s. Host load, startup and queueing matter when sizing the line. Process memory and image throughput describe separate measurements. [Five-arrival events](results/belt-v3.jsonl) · [Brief-arrival events](results/brief-v3.jsonl) · [Earlier independent replay](results/prior-review-v2.json)
 
 Default presence sampling is 80 ms. A clear belt observed for at least 120 ms rearms the trigger. During a 450 ms alignment window the station keeps the partial frame with the greatest visible silhouette. Departure or end of video preserves a RETAKE if alignment never succeeds. Touching bottles or arrivals between samples can still be missed.
+
+## Offline Android verification · 28 November 2026
+
+Two ARM64 Android emulators on this Mac ran vision and Llama in airplane mode, with Wi-Fi off and no active default network. The APK requests no Internet permission. Each profile recorded one PASS, five HOLDs with accepted Llama actions and one RETAKE. All seven records survived an app restart.
+
+| Virtual profile, 4 cores each | Median vision (6 photos) / first advice / next 4 calls |
+| --- | --- |
+| Android 14, API 34, 4 GiB | 164 ms / 1.87 s / 0.36–0.44 s |
+| Android 15, API 35, 6 GiB | 250 ms / 2.14 s / 0.57–0.90 s |
+
+Opening a 90°-rotated photo moved the rim break from 8 to 5 o'clock. A blank photo triggered RETAKE. Vision timing includes image decoding. First-call advice includes loading Llama. Handset camera, thermals and sustained throughput still require physical testing. [Android 14 evidence](results/android-14/offline-results.json) · [Android 15 evidence](results/android-15/offline-results.json) · [Setup](android/README.md)
 
 <!-- page -->
 

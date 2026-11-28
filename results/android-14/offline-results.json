@@ -1,0 +1,334 @@
+{
+  "profile": "Android/sdk_phone64_arm64/emu64a:14/UE1A.230829.036.A1/11228894:userdebug/test-keys",
+  "api": 34,
+  "android": "14",
+  "abi": "arm64-v8a",
+  "emulator": "1",
+  "size": "Physical size: 720x1280",
+  "density": "Physical density: 320",
+  "guest_mem_total": "MemTotal:        4016820 kB",
+  "guest_page_bytes": 4096,
+  "network_before": {
+    "airplane": "1",
+    "wifi": "0",
+    "active_default_network": "none",
+    "internet_permission": "absent"
+  },
+  "network_after": {
+    "airplane": "1",
+    "wifi": "0",
+    "active_default_network": "none",
+    "internet_permission": "absent"
+  },
+  "apk_sha256": "5608d096078256d159b2c393921523101b4a1ec65bf235677166b74197883ffd",
+  "model_sha256": "0d02ff73799bda072ea48717909108cbdd3f416b73c5b0b7ba9fc3644510eea2",
+  "tokenizer_sha256": "79e3e522635f3171300913bb421464a87de6222182a0570b9b2ccba2a964b2b4",
+  "persisted_after_restart": 7,
+  "records": [
+    {
+      "id": 8,
+      "time_ms": 1795858809972,
+      "source": "part-01.png",
+      "finding": {
+        "decision": "PASS",
+        "defect": "none",
+        "severity": "none",
+        "region": null,
+        "box": null,
+        "clock": null,
+        "rim_degrees": 0,
+        "score": 0.785,
+        "threshold": 1.0,
+        "width": 900,
+        "height": 900,
+        "vision_ms": 179.8
+      },
+      "status": "not needed",
+      "advice": null
+    },
+    {
+      "id": 9,
+      "time_ms": 1795858817309,
+      "source": "part-02.png",
+      "finding": {
+        "decision": "HOLD",
+        "defect": "rim damage",
+        "severity": "medium",
+        "region": "sealing rim",
+        "box": [
+          182,
+          508,
+          303,
+          646
+        ],
+        "clock": "8 o'clock",
+        "rim_degrees": 36,
+        "score": 1.923,
+        "threshold": 1.0,
+        "width": 900,
+        "height": 900,
+        "vision_ms": 163.4
+      },
+      "status": "ready",
+      "advice": {
+        "text": "Have a second inspector verify the extent of the rim damage at 8 o'clock before disposition.",
+        "source": "Llama 3.2 1B Instruct \u00b7 ExecuTorch 1.5.1",
+        "response_ms": 1866,
+        "inspection_cue": "Hold for medium-severity rim damage. Reinspect the sealing rim at 8 o'clock.",
+        "generated_text_accepted": true,
+        "selection": "C",
+        "model_reply": "C.",
+        "runtime_stats": {
+          "prefill_token_per_sec": 319.209,
+          "decode_token_per_sec": 83.3333,
+          "prompt_tokens": 113,
+          "generated_tokens": 2,
+          "model_load_start_ms": 0,
+          "model_load_end_ms": 0,
+          "inference_start_ms": 1795858818799,
+          "inference_end_ms": 1795858819177,
+          "model_execution_start_ms": 1795858819165,
+          "model_execution_end_ms": 1795858819177,
+          "prompt_eval_end_ms": 1795858819153,
+          "first_token_ms": 1795858819153,
+          "aggregate_sampling_time_ms": 0,
+          "aggregate_model_execution_time_ms": 378,
+          "SCALING_FACTOR_UNITS_PER_SECOND": 1000
+        },
+        "app_pss_kib": 1272786
+      }
+    },
+    {
+      "id": 10,
+      "time_ms": 1795858826428,
+      "source": "part-03.png",
+      "finding": {
+        "decision": "HOLD",
+        "defect": "contamination",
+        "severity": "high",
+        "region": "bore",
+        "box": [
+          274,
+          298,
+          468,
+          477
+        ],
+        "clock": "10 o'clock",
+        "rim_degrees": null,
+        "score": 2.522,
+        "threshold": 1.0,
+        "width": 900,
+        "height": 900,
+        "vision_ms": 161.5
+      },
+      "status": "ready",
+      "advice": {
+        "text": "Magnify the highlighted patch on the bore at 10 o'clock to distinguish residue from glare.",
+        "source": "Llama 3.2 1B Instruct \u00b7 ExecuTorch 1.5.1",
+        "response_ms": 378,
+        "inspection_cue": "Hold for high-severity contamination. Reinspect the bore at 10 o'clock.",
+        "generated_text_accepted": true,
+        "selection": "B",
+        "model_reply": "B",
+        "runtime_stats": {
+          "prefill_token_per_sec": 297.003,
+          "decode_token_per_sec": 90.9091,
+          "prompt_tokens": 109,
+          "generated_tokens": 1,
+          "model_load_start_ms": 0,
+          "model_load_end_ms": 0,
+          "inference_start_ms": 1795858826429,
+          "inference_end_ms": 1795858826807,
+          "model_execution_start_ms": 1795858826796,
+          "model_execution_end_ms": 1795858826807,
+          "prompt_eval_end_ms": 1795858826796,
+          "first_token_ms": 1795858826796,
+          "aggregate_sampling_time_ms": 0,
+          "aggregate_model_execution_time_ms": 375,
+          "SCALING_FACTOR_UNITS_PER_SECOND": 1000
+        },
+        "app_pss_kib": 1243346
+      }
+    },
+    {
+      "id": 11,
+      "time_ms": 1795858834129,
+      "source": "part-04.png",
+      "finding": {
+        "decision": "HOLD",
+        "defect": "rim damage",
+        "severity": "high",
+        "region": "sealing rim",
+        "box": [
+          340,
+          272,
+          772,
+          794
+        ],
+        "clock": "4 o'clock",
+        "rim_degrees": 162,
+        "score": 1.189,
+        "threshold": 1.0,
+        "width": 900,
+        "height": 900,
+        "vision_ms": 163.9
+      },
+      "status": "ready",
+      "advice": {
+        "text": "Have a second inspector verify the extent of the rim damage at 4 o'clock before disposition.",
+        "source": "Llama 3.2 1B Instruct \u00b7 ExecuTorch 1.5.1",
+        "response_ms": 392,
+        "inspection_cue": "Hold for high-severity rim damage. Reinspect the sealing rim at 4 o'clock.",
+        "generated_text_accepted": true,
+        "selection": "C",
+        "model_reply": "C.",
+        "runtime_stats": {
+          "prefill_token_per_sec": 307.902,
+          "decode_token_per_sec": 80,
+          "prompt_tokens": 113,
+          "generated_tokens": 2,
+          "model_load_start_ms": 0,
+          "model_load_end_ms": 0,
+          "inference_start_ms": 1795858834129,
+          "inference_end_ms": 1795858834521,
+          "model_execution_start_ms": 1795858834507,
+          "model_execution_end_ms": 1795858834521,
+          "prompt_eval_end_ms": 1795858834496,
+          "first_token_ms": 1795858834496,
+          "aggregate_sampling_time_ms": 0,
+          "aggregate_model_execution_time_ms": 391,
+          "SCALING_FACTOR_UNITS_PER_SECOND": 1000
+        },
+        "app_pss_kib": 1240786
+      }
+    },
+    {
+      "id": 12,
+      "time_ms": 1795858841953,
+      "source": "part-05.png",
+      "finding": {
+        "decision": "HOLD",
+        "defect": "contamination",
+        "severity": "high",
+        "region": "sealing rim",
+        "box": [
+          583,
+          531,
+          686,
+          644
+        ],
+        "clock": "4 o'clock",
+        "rim_degrees": null,
+        "score": 1.33,
+        "threshold": 1.0,
+        "width": 900,
+        "height": 900,
+        "vision_ms": 154.3
+      },
+      "status": "ready",
+      "advice": {
+        "text": "Magnify the highlighted patch on the sealing rim at 4 o'clock to distinguish residue from glare.",
+        "source": "Llama 3.2 1B Instruct \u00b7 ExecuTorch 1.5.1",
+        "response_ms": 365,
+        "inspection_cue": "Hold for high-severity contamination. Reinspect the sealing rim at 4 o'clock.",
+        "generated_text_accepted": true,
+        "selection": "B",
+        "model_reply": "B",
+        "runtime_stats": {
+          "prefill_token_per_sec": 321.023,
+          "decode_token_per_sec": 83.3333,
+          "prompt_tokens": 113,
+          "generated_tokens": 1,
+          "model_load_start_ms": 0,
+          "model_load_end_ms": 0,
+          "inference_start_ms": 1795858841957,
+          "inference_end_ms": 1795858842321,
+          "model_execution_start_ms": 1795858842309,
+          "model_execution_end_ms": 1795858842321,
+          "prompt_eval_end_ms": 1795858842309,
+          "first_token_ms": 1795858842309,
+          "aggregate_sampling_time_ms": 0,
+          "aggregate_model_execution_time_ms": 364,
+          "SCALING_FACTOR_UNITS_PER_SECOND": 1000
+        },
+        "app_pss_kib": 1243970
+      }
+    },
+    {
+      "id": 13,
+      "time_ms": 1795858848532,
+      "source": "Selected photo",
+      "finding": {
+        "decision": "HOLD",
+        "defect": "rim damage",
+        "severity": "medium",
+        "region": "sealing rim",
+        "box": [
+          508,
+          597,
+          646,
+          718
+        ],
+        "clock": "5 o'clock",
+        "rim_degrees": 36,
+        "score": 1.926,
+        "threshold": 1.0,
+        "width": 900,
+        "height": 900,
+        "vision_ms": 194.0
+      },
+      "status": "ready",
+      "advice": {
+        "text": "Have a second inspector verify the extent of the rim damage at 5 o'clock before disposition.",
+        "source": "Llama 3.2 1B Instruct \u00b7 ExecuTorch 1.5.1",
+        "response_ms": 438,
+        "inspection_cue": "Hold for medium-severity rim damage. Reinspect the sealing rim at 5 o'clock.",
+        "generated_text_accepted": true,
+        "selection": "C",
+        "model_reply": "C.",
+        "runtime_stats": {
+          "prefill_token_per_sec": 279.703,
+          "decode_token_per_sec": 58.8235,
+          "prompt_tokens": 113,
+          "generated_tokens": 2,
+          "model_load_start_ms": 0,
+          "model_load_end_ms": 0,
+          "inference_start_ms": 1795858848533,
+          "inference_end_ms": 1795858848971,
+          "model_execution_start_ms": 1795858848955,
+          "model_execution_end_ms": 1795858848970,
+          "prompt_eval_end_ms": 1795858848937,
+          "first_token_ms": 1795858848937,
+          "aggregate_sampling_time_ms": 1,
+          "aggregate_model_execution_time_ms": 437,
+          "SCALING_FACTOR_UNITS_PER_SECOND": 1000
+        },
+        "app_pss_kib": 1245032
+      },
+      "test_input": "ps5-rotated.png",
+      "input_sha256": "92d794c893328acea13fa79fef264fd88394ea613be028a402da78675486a152"
+    },
+    {
+      "id": 14,
+      "time_ms": 1795858853747,
+      "source": "Selected photo",
+      "finding": {
+        "decision": "RETAKE",
+        "defect": "image quality",
+        "severity": "unassessed",
+        "region": null,
+        "box": null,
+        "score": null,
+        "threshold": null,
+        "quality_reason": "Place one bottle fully in view.",
+        "width": 640,
+        "height": 640,
+        "vision_ms": 3.1
+      },
+      "status": "not needed",
+      "advice": null,
+      "test_input": "ps5-empty.png",
+      "input_sha256": "307dd49dc9960fe45b6a6c74392d3cf884073fc42fe13563cd94cff299037b35"
+    }
+  ]
+}

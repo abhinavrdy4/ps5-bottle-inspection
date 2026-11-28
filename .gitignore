@@ -6,3 +6,6 @@ results/*.advisor.lock
 /external-photos/
 /bottle/
 /retrained/
+/android/.gradle/
+/android/local.properties
+/android/**/build/

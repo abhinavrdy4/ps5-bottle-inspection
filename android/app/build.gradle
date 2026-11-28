@@ -1,0 +1,42 @@
+plugins {
+    id 'com.android.application'
+    id 'com.chaquo.python'
+}
+
+android {
+    namespace 'org.armps5.station'
+    compileSdk 36
+    buildToolsVersion '36.0.0'
+    defaultConfig {
+        applicationId 'org.armps5.station'
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+        ndk { abiFilters 'arm64-v8a' }
+    }
+    packaging { jniLibs { pickFirsts += ['**/libc++_shared.so'] } }
+    sourceSets.main.assets.srcDir(layout.buildDirectory.dir('inspectionAssets'))
+}
+chaquopy {
+    defaultConfig {
+        version = '3.10'
+        pip {
+            install 'numpy==1.23.3'
+            install 'scipy==1.8.1'
+            install 'Pillow==11.0.0'
+        }
+    }
+}
+
+def prepareAssets = tasks.register('prepareInspectionAssets', Sync) {
+    from(rootProject.file('..')) {
+        include 'reference.npz', 'texture.npz', 'vision.py', 'surface.py', 'advice_text.py', 'samples/*.png', 'samples/*.txt'
+    }
+    into layout.buildDirectory.dir('inspectionAssets')
+}
+tasks.named('preBuild').configure { dependsOn prepareAssets }
+dependencies {
+    implementation 'org.pytorch:executorch-android:1.5.1'
+    implementation 'androidx.core:core:1.13.1'
+}

@@ -2,7 +2,15 @@
 
 An offline quality-control station for top-down bottle-mouth inspection. The camera view shows the decision, severity and suspect region. A local Llama model selects an action for each hold. SQLite stores the image, finding and advisory.
 
-[Technical report](TECHNICAL-REPORT.md) · [Printable report](PS5-technical-report.pdf) · [72-second station demo](PS5-demo.mp4) · [Three-arrival test clip](samples/brief-arrival.mp4)
+[Two-minute subtitled emulator demo](PS5-emulator-demo.mp4) · [Final report (PDF)](PS5-technical-report.pdf) · [Technical report with evidence links](TECHNICAL-REPORT.md) · [Earlier Docker station demo](PS5-demo.mp4) · [Three-arrival test clip](samples/brief-arrival.mp4)
+
+## Phase 1 demonstration
+
+Two ARM64 virtual devices running Android 14 and Android 15 each completed seven offline image checks. Every HOLD produced a local Llama action. The film shows Android 15 running on an Apple Silicon Mac. Physical handset and production-line testing remain pending. [English subtitles](PS5-emulator-demo.en.srt) · [Android 14 results](results/android-14/offline-results.json) · [Android 15 results](results/android-15/offline-results.json)
+
+## Run on Android
+
+Use the ARM64 debug APK and the USB setup script to load the detector and Llama on an Android device. The Android guide includes build instructions and a repeatable offline emulator test. [Android setup and test guide](android/README.md)
 
 ## Run on Apple Silicon
 
